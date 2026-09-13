@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Hello. My name is romoboss, also known as romoboss29 or romoboy29. I am a game developer and this is a website where you can find my games. Have a good time!">
+    <meta name="theme-color" data-react-helmet="true" content="#189c9e">
+    <meta property="og:image" content="Images/DrobbiBird.png">
+    <title>Download Drobbi Bird</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="../../../../Images/DrobbiBird.png" type="image/png">
+    <link rel="stylesheet" href="../../../../style.css">
+    <script src="../../../../script.js"></script>
+</head>
+
+<body>
+<div style="width: 200vw; height: 100vh; background-color: #000000; position: absolute; top: 0; left: 0;" id="black-overlay"></div>
+
+<div class="container">
+    <h1>Install Drobbi Bird as a Progressive Web App</h1>
+    <p>To launch the game as a Progressive Web App, you must install the application to your device.</p>
+</div>
+
+<div class="container">
+    <button id="android-install-btn" class="button" style="display: none;">Install for Android</button>
+    <div id="ios-instructions" style="display: none;">
+        <h2>To install on iOS:</h2>
+        <b>Follow these steps:</b>
+        <p>Tap the <b>Share</b> button at the bottom of Safari.</p>
+        <p>Scroll down and click <b>"Add to Home Screen"</b>.</p>
+        <p>Launch the game from your home screen!</p>
+    </div>
+</div>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(err => console.log("SW registration failed: ", err));
+        });
+    }
+</script>
+
+<script>
+    let deferredPrompt;
+    const iosInstructions = document.getElementById('ios-instructions');
+    const androidBtn = document.getElementById('android-install-btn');
+    const overlay = document.getElementById('black-overlay');
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const isFullscreen = window.matchMedia('(display-mode: fullscreen)').matches;
+
+    if (isFullscreen) {
+        window.location.href = "./game.html";
+    } else {
+        overlay.style.display = "none";
+        if (isIOS) {
+            iosInstructions.style.display = "block";
+        } else {
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                androidBtn.style.display = "inline-block";
+            });
+
+            androidBtn.addEventListener('click', () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('User accepted the A2HS prompt');
+                            androidBtn.style.display = "none";
+                        } else {
+                            console.log('User dismissed the A2HS prompt');
+                        }
+                        deferredPrompt = null;
+                    });
+                }
+            });
+        }
+    }
+</script>
+</body>
+</html>

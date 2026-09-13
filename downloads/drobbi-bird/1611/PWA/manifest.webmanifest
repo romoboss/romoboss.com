@@ -1,0 +1,16 @@
+{
+    "name": "Drobbi Bird",
+    "short_name": "Drobbi Bird",
+    "start_url": "index.html",
+    "display": "fullscreen",
+    "orientation": "landscape",
+    "background_color": "#FFFFFF",
+    "theme_color": "#000",
+    "description": "Drobbi Bird video game created by romoboss",
+    "icons": [{
+      "src": "TemplateData/icons/app_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }]
+  }
